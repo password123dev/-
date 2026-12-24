@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Министерство неудобств — Официальный портал</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --blue: #0d4cd1;
+    --dark-blue: #0a3a9e;
+    --red: #d0021b;
+    --grey: #f2f5f9;
+    --border: #d6dde6;
+    --text: #1c2b3a;
+    --muted: #55616e;
+    --muted-2: #6b7a8c;
+    --muted-3: #8794a3;
+    --page-bg: #ffffff;
+    --card-bg: #ffffff;
+    --panel-bg: #f2f5f9;
+    --load-bg: #fff8f8;
+  }
+
+  /* ---------- Тёмная тема ---------- */
+  body.dark {
+    --blue: #4d7dff;
+    --dark-blue: #3357c9;
+    --red: #ff5a5a;
+    --grey: #232a35;
+    --border: #3a4656;
+    --text: #e6ebf2;
+    --muted: #b9c2cd;
+    --muted-2: #97a2b0;
+    --muted-3: #7d8896;
+    --page-bg: #12151c;
+    --card-bg: #1b2029;
+    --panel-bg: #232a35;
+    --load-bg: #2a1e20;
+  }
+
+  body {
+    font-family: 'Arial', 'Helvetica', sans-serif;
+    background: var(--page-bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.5;
+    transition: background 0.4s, color 0.4s;
+  }
+
+  /* ---------- Верхняя служебная полоса ---------- */
+  .top-strip {
+    background: var(--red);
+    color: #fff;
+    text-align: center;
+    font-size: 13px;
+    padding: 6px 10px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ---------- Шапка ---------- */
+  header { background: var(--page-bg); border-bottom: 3px solid var(--blue); transition: background 0.4s; }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 20px;
+  }
+
+  .emblem {
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: var(--blue);
+    background: var(--panel-bg);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stamp-text { font-weight: bold; letter-spacing: 1px; transform: translateY(-12px); }
+  .stamp-line {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    font-size: 34px;
+    opacity: 0.18;
+    pointer-events: none;
+  }
+  .stamp-date {
+    position: absolute;
+    bottom: 14px; right: 14px;
+    font-size: 12px;
+    color: var(--muted-2);
+    font-weight: 600;
+  }
+
+  .title-block h1 {
+    font-size: 1.6em;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .title-block .subtitle { font-size: 13px; color: var(--muted-2); margin-top: 2px; }
+
+  .header-right {
+    margin-left: auto;
+    text-align: right;
+    font-size: 13px;
+    color: var(--muted-2);
+  }
+
+  .header-right .reg-number { font-family: 'Courier New', monospace; color: var(--text); }
+
+  .check-counter {
+    display: inline-block;
+    margin-top: 4px;
+    background: var(--red);
+    color: #fff;
+    font-weight: bold;
+    font-size: 12px;
+    padding: 2px 10px;
+    border-radius: 10px;
+  }
+
+  .check-counter.pulse { animation: pulse 0.5s ease-in-out 2; }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+  }
+
+  /* Кнопка темы */
+  .btn-theme {
+    margin-top: 8px;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 14px;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-theme:hover { border-color: var(--blue); color: var(--blue); }
+
+  .attempts-badge {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 11px;
+    background: var(--panel-bg);
+    border: 1px solid var(--border);
+    color: var(--muted-2);
+    padding: 2px 10px;
+    border-radius: 10px;
+  }
+
+  /* ---------- Навигация ---------- */
+  nav { background: var(--dark-blue); }
+
+  nav ul {
+    max-width: 1100px;
+    margin: 0 auto;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 20px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  nav a:hover, nav a.active { background: var(--blue); }
+
+  /* ---------- Сообщение о попытке смены темы ---------- */
+  .theme-msg {
+    max-width: 1100px;
+    margin: 15px auto 0;
+    padding: 0 20px;
+  }
+
+  .theme-msg-inner {
+    display: none;
+    border: 1px solid var(--blue);
+    border-left: 5px solid var(--blue);
+    background: var(--panel-bg);
+    padding: 12px 18px;
+    font-size: 13px;
+    color: var(--text);
+    border-radius: 4px;
+    animation: msgIn 0.4s ease;
+  }
+
+  .theme-msg-inner.show { display: block; }
+
+  .theme-msg-inner b { color: var(--blue); }
+
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---------- Баннер загрузки ---------- */
+  .load-banner { max-width: 1100px; margin: 25px auto 0; padding: 0 20px; }
+
+  .load-box {
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--red);
+    background: var(--load-bg);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    transition: background 0.4s;
+  }
+
+  .load-box .warn-icon { font-size: 26px; color: var(--red); font-weight: bold; }
+
+  .load-info { flex: 1; min-width: 240px; }
+
+  .load-info strong { display: block; color: var(--red); font-size: 1.05em; }
+  .load-info .load-note { font-size: 13px; color: var(--muted-2); margin-top: 3px; }
+
+  .progress-track {
+    width: 220px;
+    height: 14px;
+    border: 1px solid var(--red);
+    border-radius: 3px;
+    overflow: hidden;
+    background: var(--card-bg);
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 99.9%;
+    background: repeating-linear-gradient(
+      45deg, var(--red), var(--red) 6px, #f0a0a8 6px, #f0a0a8 12px
+    );
+    animation: stuck 3s ease-in-out infinite alternate;
+  }
+
+  body.dark .progress-fill {
+    background: repeating-linear-gradient(
+      45deg, var(--red), var(--red) 6px, #5a2a2e 6px, #5a2a2e 12px
+    );
+  }
+
+  @keyframes stuck {
+    from { width: 99.4%; }
+    to   { width: 99.9%; }
+  }
+
+  .progress-label {
+    font-size: 12px;
+    color: var(--red);
+    font-weight: bold;
+    white-space: nowrap;
+  }
+
+  /* ---------- Основной контент ---------- */
+  .container { max-width: 1100px; margin: 0 auto; padding: 25px 20px 40px; }
+
+  .section-title {
+    font-size: 1.3em;
+    color: var(--blue);
+    border-bottom: 2px solid var(--blue);
+    padding-bottom: 8px;
+    margin: 30px 0 18px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+
+  .service-card {
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--blue);
+    border-radius: 4px;
+    padding: 18px;
+    background: var(--card-bg);
+    display: flex;
+    flex-direction: column;
+    transition: background 0.4s;
+  }
+
+  .service-card .doc-code {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    color: var(--muted-3);
+    margin-bottom: 8px;
+  }
+
+  .service-card h4 { font-size: 1em; color: var(--text); margin-bottom: 8px; }
+
+  .service-card p { font-size: 13px; color: var(--muted); flex: 1; }
+
+  .service-card .term { font-size: 12px; color: var(--muted-3); margin: 10px 0; }
+  .service-card .term b { color: var(--red); }
+
+  .btn-order {
+    align-self: flex-start;
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-order:hover { background: var(--dark-blue); }
+
+  /* ---------- Уведомления ---------- */
+  .notice {
+    background: var(--panel-bg);
+    border: 1px solid var(--border);
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--muted);
+    border-radius: 3px;
+    margin-top: 10px;
+  }
+
+  .notice b { color: var(--blue); }
+
+  /* ---------- Всплывающие чеки ---------- */
+  .toast-zone {
+    position: fixed;
+    top: 60px;
+    right: 20px;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 320px;
+    max-width: calc(100vw - 40px);
+  }
+
+  .check-toast {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left: 5px solid #2e8b57;
+    border-radius: 4px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    padding: 14px 16px;
+    font-size: 12px;
+    transform: translateX(120%);
+    animation: slideIn 0.5s ease forwards, slideOut 0.6s ease 9s forwards;
+    transition: background 0.4s;
+  }
+
+  .check-toast .toast-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+
+  .check-toast .toast-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #e6f4ec;
+    color: #2e8b57;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+
+  body.dark .check-toast .toast-icon { background: #1d3328; }
+
+  .check-toast .toast-title { font-weight: bold; color: var(--text); font-size: 13px; }
+  .check-toast .toast-sub { color: var(--muted-3); font-size: 11px; }
+
+  .check-toast .toast-body {
+    font-family: 'Courier New', monospace;
+    color: var(--muted);
+    border-top: 1px dashed var(--border);
+    padding-top: 6px;
+    margin-top: 6px;
+    white-space: pre-line;
+  }
+
+  @keyframes slideIn {
+    from { transform: translateX(120%); opacity: 0; }
+    to   { transform: translateX(0);    opacity: 1; }
+  }
+
+  @keyframes slideOut {
+    to   { transform: translateX(120%); opacity: 0; }
+  }
+
+  /* ---------- Отзывы и комментарии ---------- */
+  .comments-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .bot-comment {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: var(--card-bg);
+    transition: background 0.4s;
+  }
+
+  .bot-comment .c-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+
+  .c-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: bold;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .av-blue   { background: #0d4cd1; }
+  .av-green  { background: #2e8b57; }
+  .av-orange { background: #e67e22; }
+  .av-purple { background: #8e44ad; }
+  .av-teal   { background: #16a085; }
+  .av-maroon { background: #a93226; }
+  .av-slate  { background: #5d6d7e; }
+  .av-brown  { background: #935116; }
+
+  .bot-comment .c-name { font-weight: bold; font-size: 14px; color: var(--text); }
+
+  .bot-comment .c-badge {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: var(--panel-bg);
+    color: var(--blue);
+    border: 1px solid var(--border);
+    padding: 1px 7px;
+    border-radius: 8px;
+  }
+
+  .bot-comment .c-time { margin-left: auto; font-size: 11px; color: var(--muted-3); }
+
+  .stars { font-size: 15px; letter-spacing: 2px; color: #f5b301; }
+  .stars .off { color: var(--border); }
+
+  .bot-comment .c-text { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+  .bot-comment .c-actions { margin-top: 8px; font-size: 12px; color: var(--muted-3); }
+  .bot-comment .c-actions span { margin-right: 14px; cursor: pointer; }
+  .bot-comment .c-actions span:hover { color: var(--blue); }
+
+  .reply-block {
+    margin-top: 10px;
+    margin-left: 46px;
+    border-left: 3px solid var(--blue);
+    background: var(--panel-bg);
+    padding: 10px 12px;
+    border-radius: 0 4px 4px 0;
+    font-size: 12.5px;
+    color: var(--muted);
+    transition: background 0.4s;
+  }
+
+  .reply-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+
+  .reply-name { font-weight: bold; color: var(--blue); font-size: 13px; }
+
+  .reply-badge {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: #e8f3ea;
+    color: #2e8b57;
+    border: 1px solid #cfe6d8;
+    padding: 1px 7px;
+    border-radius: 8px;
+  }
+
+  body.dark .reply-badge { background: #1d3328; border-color: #2e5a41; }
+
+  .reply-time { margin-left: auto; font-size: 11px; color: var(--muted-3); }
+
+  /* Форма комментария */
+  .comment-form-box {
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--blue);
+    border-radius: 4px;
+    padding: 18px;
+    background: var(--card-bg);
+    position: sticky;
+    top: 15px;
+    transition: background 0.4s;
+  }
+
+  .comment-form-box h4 { font-size: 1em; color: var(--text); margin-bottom: 4px; }
+
+  .comment-form-box .form-note { font-size: 12px; color: var(--muted-3); margin-bottom: 12px; }
+
+  .comment-form-box label {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin: 10px 0 4px;
+  }
+
+  .comment-form-box input,
+  .comment-form-box textarea {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: vertical;
+    background: var(--page-bg);
+    color: var(--text);
+  }
+
+  .btn-submit {
+    width: 100%;
+    margin-top: 14px;
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    padding: 12px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-submit:hover { background: var(--dark-blue); }
+
+  /* Ошибка 404 */
+  .error-404 {
+    display: none;
+    margin-top: 14px;
+    border: 2px solid var(--red);
+    border-radius: 4px;
+    background: var(--load-bg);
+    padding: 16px;
+    text-align: center;
+    animation: shake 0.4s ease;
+  }
+
+  .error-404.show { display: block; }
+
+  .error-404 .code-404 {
+    font-family: 'Courier New', monospace;
+    font-size: 2em;
+    font-weight: bold;
+    color: var(--red);
+    letter-spacing: 3px;
+  }
+
+  .error-404 .err-title {
+    font-weight: bold;
+    color: var(--red);
+    margin-top: 4px;
+    font-size: 14px;
+  }
+
+  .error-404 .err-text { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .error-404 .err-text b { color: var(--text); }
+
+  .bowl {
+    width: 46px;
+    height: 24px;
+    margin: 12px auto 0;
+    border: 2px solid #2e8b57;
+    border-top: none;
+    border-radius: 0 0 24px 24px;
+    position: relative;
+  }
+
+  .bowl::before {
+    content: '';
+    position: absolute;
+    top: -5px; left: -6px; right: -6px;
+    height: 5px;
+    background: #2e8b57;
+    border-radius: 3px;
+  }
+
+  .bowl::after {
+    content: '';
+    position: absolute;
+    top: -10px; left: 12px;
+    width: 4px; height: 4px;
+    background: #f5b301;
+    border-radius: 50%;
+    box-shadow: 12px -2px 0 #e67e22, 22px 1px 0 #8e44ad;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  /* ---------- Модальное окно заказа ---------- */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--card-bg);
+    max-width: 440px;
+    width: 100%;
+    border-top: 5px solid var(--blue);
+    border-radius: 4px;
+    padding: 25px;
+    max-height: 90vh;
+    overflow-y: auto;
+    transition: background 0.4s;
+  }
+
+  .modal h3 { color: var(--blue); font-size: 1.1em; margin-bottom: 4px; }
+  .modal .modal-sub { font-size: 12px; color: var(--muted-3); margin-bottom: 16px; }
+
+  .modal label {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin: 12px 0 4px;
+  }
+
+  .modal input, .modal select {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    font-size: 14px;
+    font-family: inherit;
+    background: var(--page-bg);
+    color: var(--text);
+  }
+
+  .fake-price {
+    background: var(--panel-bg);
+    border: 1px dashed var(--border);
+    padding: 12px;
+    margin-top: 16px;
+    font-size: 13px;
+    border-radius: 3px;
+    color: var(--muted);
+  }
+
+  .fake-price .amount { font-size: 1.4em; color: var(--blue); font-weight: bold; }
+  .fake-price b { color: var(--text); }
+
+  .btn-pay {
+    width: 100%;
+    margin-top: 16px;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 12px;
+    font-size: 15px;
+    cursor: pointer;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-pay:hover { opacity: 0.85; }
+
+  .btn-cancel {
+    width: 100%;
+    margin-top: 8px;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 10px;
+    font-size: 13px;
+    cursor: pointer;
+    border-radius: 3px;
+  }
+
+  .payment-result { display: none; text-align: center; padding: 10px 0; }
+
+  .payment-result .big-check { font-size: 44px; color: #2e8b57; }
+
+  .payment-result h4 { color: var(--blue); margin: 10px 0 6px; }
+  .payment-result p { font-size: 13px; color: var(--muted); }
+
+  .payment-result .receipt {
+    font-family: 'Courier New', monospace;
+    background: var(--panel-bg);
+    border: 1px dashed var(--border);
+    padding: 12px;
+    margin-top: 14px;
+    font-size: 12px;
+    text-align: left;
+    white-space: pre-line;
+    color: var(--muted);
+  }
+
+  /* ---------- Подвал ---------- */
+  footer {
+    background: var(--dark-blue);
+    color: #cdd9f5;
+    font-size: 12px;
+    padding: 22px 20px;
+    text-align: center;
+  }
+
+  footer .footer-line { margin: 4px 0; }
+
+  @media (max-width: 900px) {
+    .comments-layout { grid-template-columns: 1fr; }
+    .comment-form-box { position: static; }
+    .reply-block { margin-left: 10px; }
+  }
+
+  @media (max-width: 640px) {
+    .header-right { display: none; }
+    .progress-track { width: 100%; }
+    .toast-zone { right: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-strip">
+  Официальный портал ведомства. Приём заявлений ведётся непрерывно, в соответствии с регламентом № ∞.
+</div>
+
+<header>
+  <div class="header-inner">
+    <div class="emblem">
+      <span class="stamp-text">МНУ</span>
+      <span class="stamp-line">╱</span>
+      <span class="stamp-date">1998</span>
+    </div>
+    <div class="title-block">
+      <h1>Министерство неудобств</h1>
+      <div class="subtitle">Департамент бюрократического дискомфорта &middot; основано в неведомом году</div>
+    </div>
+    <div class="header-right">
+      Рег. свидетельство: <span class="reg-number">МН-000-ХА0С</span><br>
+      Версия портала: 0.08<br>
+      Входящих чеков: <span class="check-counter" id="checkCounter">0</span><br>
+      <span class="attempts-badge">Попыток смены темы: <b id="attemptCount">0</b></span><br>
+      <button class="btn-theme" onclick="toggleTheme()">Сменить тему</button>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#" class="active">Главная</a></li>
+    <li><a href="#" onclick="return closed('Раздел закрыт на техобслуживание с 1998 года. Срок окончания техобслуживания — пожизненный.');">Документы</a></li>
+    <li><a href="#" onclick="return closed('Приёмная работает по нечётным числам, которых не бывает.');">Приёмная</a></li>
+    <li><a href="#" onclick="return closed('Контактный центр недоступен: он существовал в проекте, который не согласовали.');">Контакты</a></li>
+  </ul>
+</nav>
+
+<!-- Сообщение о попытке смены темы -->
+<div class="theme-msg">
+  <div class="theme-msg-inner" id="themeMsg"></div>
+</div>
+
+<div class="load-banner">
+  <div class="load-box">
+    <div class="warn-icon">!</div>
+    <div class="load-info">
+      <strong>Срок окончания загрузки: пожизненный</strong>
+      <div class="load-note">Прогресс обновляется в реальном времени. Реальное время уточняется.</div>
+    </div>
+    <div class="progress-track"><div class="progress-fill"></div></div>
+    <div class="progress-label">99,9%</div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="section-title">Услуги ведомства</div>
+
+  <div class="services-grid" id="services">
+
+    <div class="service-card">
+      <div class="doc-code">Услуга № 1 &middot; рег. МН-001/2026</div>
+      <h4>Электронный чек за получение кислорода в лёгкие</h4>
+      <p>Чек формируется автоматически при каждом вдохе. Дубликат первого вдоха не выдаётся.</p>
+      <div class="term">Срок оказания: <b>от одного вдоха</b></div>
+      <button class="btn-order" onclick="openOrder(1)">Оформить</button>
+    </div>
+
+    <div class="service-card">
+      <div class="doc-code">Услуга № 2 &middot; рег. МН-002/2026</div>
+      <h4>Пожизненный доступ к доступному</h4>
+      <p>Перечень доступного утверждается комиссией по доступному. Пока доступен только сам доступ.</p>
+      <div class="term">Срок оказания: <b>пожизненно, без права на претензии</b></div>
+      <button class="btn-order" onclick="openOrder(2)">Оформить</button>
+    </div>
+
+    <div class="service-card">
+      <div class="doc-code">Услуга № 3 &middot; рег. МН-003/2026</div>
+      <h4>Разрешение на потребление H&#8322;O</h4>
+      <p>Выдаётся после утверждения бланка. Бланк доступен после утверждения разрешения.</p>
+      <div class="term">Срок оказания: <b>3 рабочих года</b></div>
+      <button class="btn-order" onclick="openOrder(3)">Оформить</button>
+    </div>
+
+    <div class="service-card">
+      <div class="doc-code">Услуга № 4 &middot; рег. МН-004/2026</div>
+      <h4>Курс по готовке документов к жарке и варке</h4>
+      <p>По окончании выдаётся сертификат «Шеф-бюрократ» и фартук с мокрой печатью.</p>
+      <div class="term">Срок оказания: <b>2 семестра и один скандал</b></div>
+      <button class="btn-order" onclick="openOrder(4)">Оформить</button>
+    </div>
+
+    <div class="service-card">
+      <div class="doc-code">Услуга № 5 &middot; рег. МН-005/2026</div>
+      <h4>Заказ чистого кислорода без упаковки</h4>
+      <p>Доставка при выходе заказчика на улицу. Курьер находится на улице с 1998 года.</p>
+      <div class="term">Срок доставки: <b>при выходе на улицу</b></div>
+      <button class="btn-order" onclick="openOrder(5)">Оформить</button>
+    </div>
+
+    <div class="service-card">
+      <div class="doc-code">Услуга № 6 &middot; рег. МН-006/2026</div>
+      <h4>Заказ игральной карты от банка «Огурцы»</h4>
+      <p>Дебетовая шестёрка червей с гравировкой. Кэшбэк — козырями. Обслуживание — пас.</p>
+      <div class="term">Срок выпуска карты: <b>до следующего козыря</b></div>
+      <button class="btn-order" onclick="openOrder(6)">Оформить</button>
+    </div>
+
+    <div class="service-card">
+      <div class="doc-code">Услуга № 7 &middot; рег. МН-007/2026</div>
+      <h4>Срочная медицинская помощь на Нептуне</h4>
+      <p>Бригада выезжает немедленно после открытия планетарного филиала. Филиал на стадии согласования.</p>
+      <div class="term">Время прибытия: <b>4,16 светового часа</b></div>
+      <button class="btn-order" onclick="openOrder(7)">Оформить</button>
+    </div>
+
+    <div class="service-card">
+      <div class="doc-code">Услуга № 8 &middot; рег. МН-008/2026</div>
+      <h4>ОбмАн денег</h4>
+      <p>Прописная «А» внутри слова — официальная реквизитная особенность услуги. Обмен денег на менее деньги.</p>
+      <div class="term">Срок оказания: <b>мгновенно и безвозвратно</b></div>
+      <button class="btn-order" onclick="openOrder(8)">Оформить</button>
+    </div>
+
+  </div>
+
+  <div class="notice">
+    <b>Внимание, заявители.</b> Чеки формируются исключительно по факту оплаты заявления. Чек без покупки считается излишеством и запрещён регламентом.
+  </div>
+
+  <!-- Отзывы граждан -->
+  <div class="section-title">Отзывы и обращения граждан</div>
+
+  <div class="comments-layout">
+    <div id="commentsFeed"></div>
+
+    <div class="comment-form-box">
+      <h4>Оставить отзыв</h4>
+      <div class="form-note">Модерация не предусмотрена регламентом. Как и отображение.</div>
+
+      <label for="authorName">Ваше имя</label>
+      <input type="text" id="authorName" placeholder="Например, Жук-строитель № 9">
+
+      <label for="commentText">Текст отзыва</label>
+      <textarea id="commentText" rows="4" placeholder="Опишите неудобство"></textarea>
+
+      <button class="btn-submit" onclick="submitComment()">Отправить отзыв</button>
+
+      <div class="error-404" id="error404">
+        <div class="code-404">404</div>
+        <div class="err-title">ВЫ НЕ НАЙДЕНЫ</div>
+        <div class="err-text">
+          Однако ваш отзыв успешно добавлен в
+          <b>чашу желаний жуков-строителей</b>.<br>
+          Жуки рассмотрят его в порядке общей очереди строительства.
+        </div>
+        <div class="bowl"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Зона всплывающих чеков -->
+<div class="toast-zone" id="toastZone"></div>
+
+<!-- Модальное окно заказа -->
+<div class="modal-overlay" id="overlay">
+  <div class="modal">
+    <div id="orderForm">
+      <h3 id="modalTitle">Заявка на услугу</h3>
+      <div class="modal-sub" id="modalCode">рег. —</div>
+
+      <label for="fio">Фамилия и имя заявителя</label>
+      <input type="text" id="fio" placeholder="Иванов Иван">
+
+      <label for="docNum">Номер предъявленного неудобства</label>
+      <input type="text" id="docNum" placeholder="например, 00-ХА-999999">
+
+      <label for="urgency">Срочность обращения</label>
+      <select id="urgency">
+        <option>Обычная (ожидание по регламенту)</option>
+        <option>Срочная (ожидание с уведомлением)</option>
+        <option>Сверхсрочная (ожидание в двух экземплярах)</option>
+      </select>
+
+      <div class="fake-price">
+        К оплате: <span class="amount" id="priceLabel">—</span><br>
+        Комиссия ведомства: 1 улыбка (не возвращается)
+      </div>
+
+      <button class="btn-pay" onclick="pay()">Оплатить</button>
+      <button class="btn-cancel" onclick="closeModal()">Отменить заявление</button>
+    </div>
+
+    <div class="payment-result" id="paymentResult">
+      <div class="big-check">&#10003;</div>
+      <h4>Заявление оплачено</h4>
+      <p>Электронный чек сформирован и направлен в ваш личный кабинет. Личный кабинет откроется после окончания загрузки.</p>
+      <div class="receipt" id="receiptText"></div>
+      <button class="btn-cancel" onclick="closeModal()">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-line">&copy; Министерство неудобств. Все права неудобны и защищены неудобным способом.</div>
+  <div class="footer-line">Портал работает круглосуточно. Окончание работы: пожизненное.</div>
+  <div class="footer-line">На отзывы отвечает Глина Глиновинонов. Отвечает искренне, насколько позволяет инструкция.</div>
+</footer>
+
+<script>
+  const services = {
+    1: { title: 'Электронный чек за получение кислорода в лёгкие', code: 'МН-001/2026', price: '1 вдох (по тарифу)' },
+    2: { title: 'Пожизненный доступ к доступному', code: 'МН-002/2026', price: 'доступ (пожизненно)' },
+    3: { title: 'Разрешение на потребление H\u2082O', code: 'МН-003/2026', price: '3 рабочих года ожидания' },
+    4: { title: 'Курс по готовке документов к жарке и варке', code: 'МН-004/2026', price: '1 фартук и 1 скандал' },
+    5: { title: 'Заказ чистого кислорода без упаковки', code: 'МН-005/2026', price: 'выход на улицу (ваш)' },
+    6: { title: 'Игральная карта от банка «Огурцы»', code: 'МН-006/2026', price: '6 червей + козырь' },
+    7: { title: 'Срочная медицинская помощь на Нептуне', code: 'МН-007/2026', price: '4,16 светового часа' },
+    8: { title: 'ОбмАн денег', code: 'МН-008/2026', price: 'ваши деньги (безвозвратно)' }
+  };
+
+  // ---------- Чеки: только по факту оплаты ----------
+  let checkCount = 0;
+
+  function bumpCounter() {
+    checkCount++;
+    const counter = document.getElementById('checkCounter');
+    counter.textContent = checkCount;
+    counter.classList.remove('pulse');
+    void counter.offsetWidth;
+    counter.classList.add('pulse');
+  }
+
+  function spawnCheck(title, body) {
+    const zone = document.getElementById('toastZone');
+    const num = Math.floor(100000 + Math.random() * 900000);
+    const toast = document.createElement('div');
+    toast.className = 'check-toast';
+    toast.innerHTML =
+      '<div class="toast-head">' +
+        '<div class="toast-icon">&#10003;</div>' +
+        '<div><div class="toast-title">' + title + num + '</div>' +
+        '<div class="toast-sub">Министерство неудобств &middot; только что</div></div>' +
+      '</div>' +
+      '<div class="toast-body">' + body + '</div>';
+    zone.prepend(toast);
+    bumpCounter();
+    setTimeout(() => toast.remove(), 10000);
+  }
+
+  // ---------- Смена темы: срабатывает только при второй попытке ----------
+  let themeAttempts = 0;
+  let msgTimer = null;
+
+  function showThemeMsg(html) {
+    const box = document.getElementById('themeMsg');
+    box.innerHTML = html;
+    box.classList.remove('show');
+    void box.offsetWidth;
+    box.classList.add('show');
+    if (msgTimer) clearTimeout(msgTimer);
+    msgTimer = setTimeout(() => box.classList.remove('show'), 7000);
+  }
+
+  function toggleTheme() {
+    themeAttempts++;
+    document.getElementById('attemptCount').textContent = themeAttempts;
+
+    if (themeAttempts % 2 === 1) {
+      // Первая попытка: регистрируем, но тему не меняем
+      showThemeMsg(
+        '<b>Попытка № ' + themeAttempts + ' зарегистрирована.</b> ' +
+        'Тема изменится только при второй попытке — таков регламент. Ждём вашего повторного волеизъявления.'
+      );
+    } else {
+      // Вторая попытка: меняем тему
+      const dark = document.body.classList.toggle('dark');
+      showThemeMsg(
+        dark
+          ? '<b>Тема переключена на тёмную.</b> Переключение выполнено со второй попытки. Регламент доволен, заявитель обязан доволен тоже.'
+          : '<b>Тема переключена на светлую.</b> Переключение выполнено со второй попытки. Вернуться назад можно будет тоже со второй.'
+      );
+    }
+  }
+
+  // ---------- Отзывы: показываются сразу при загрузке ----------
+  const reviews = [
+    { name: 'Милана, 8 лет', color: 'av-purple', badge: 'юный заявитель', stars: 5, time: '2 мин назад',
+      text: 'этот сай самый лутший!!! мне панравились чеки, я пракладываю их в тетрать и папа гаварит што я геней',
+      reply: 'Милана, благодарим за высокую оценку. Тетрадь с чеками признана архивом ведомства. Папа прав.' },
+
+    { name: 'Дед Митрофан', color: 'av-brown', badge: 'гражданин (по документам)', stars: 1, time: '18 мин назад',
+      text: 'Заказал кислород без упаковки. Курьер не пришёл. Стою на улице третий час, соседки смотрят странно.',
+      reply: 'Курьер стоит на улице с 1998 года. Если вы стоите рядом — доставка уже идёт. Соседок просим не отвлекать процесс.' },
+
+    { name: 'Артёмка, 7 лет', color: 'av-orange', badge: 'юный заявитель', stars: 2, time: '32 мин назад',
+      text: 'пужлая загрузка некогда не канчитца!!! я уснул два раза и патом атлил кагда скораставил',
+      reply: 'Ваше терпение внесено в реестр героических ожиданий. Прогресс увеличен на 0,01% в вашу честь.' },
+
+    { name: 'Банк «Огурцы»', color: 'av-green', badge: 'партнёр ведомства', stars: 5, time: '1 ч назад',
+      text: 'Карта шестёрка червей выпущена. Кэшбэк начислен козырями. Граждане платят огурцами — мы не против.',
+      reply: 'Взаимно. Принимаем огурцы к оплате улыбок.' },
+
+    { name: 'Ваня, 9 лет', color: 'av-teal', badge: 'юный заявитель', stars: 4, time: '1 ч назад',
+      text: 'я пил ваду без расрешения и мне нишо не была!! патом заказал расрешение и жду три рабочихх года. пять звёзд паставлю кагда канчитца',
+      reply: 'Ожидание учитываете правильно. За самовольное питьё заводим дело, за честность — тут же закрываем.' },
+
+    { name: 'НептунМед', color: 'av-blue', badge: 'партнёр ведомства', stars: 3, time: '3 ч назад',
+      text: 'Выехали к пациенту на Нептун. Летим восьмой год. Скорость по регламенту, регламент согласуют.',
+      reply: null },
+
+    { name: 'Сонечка, 6 лет', color: 'av-maroon', badge: 'юный заявитель', stars: 5, time: '4 ч назад',
+      text: 'жук пахал маю каментацию!!! и паспад мне звиздачак. панравица всем жукам стройть чашу',
+      reply: 'Жук доложил. Звёздочка занесена в чашу отдельной строкой.' },
+
+    { name: 'Скептик_Профи', color: 'av-slate', badge: 'гражданин (по документам)', stars: 1, time: 'вчера',
+      text: 'Заказал услугу «ОбмАн денег». Остался без денег. Причём без настоящих. Как это вообще работает?',
+      reply: 'Работает так, как заявлено в названии. Прописная «А» несёт юридическую нагрузку.' },
+
+    { name: 'Гоша, 10 лет', color: 'av-orange', badge: 'юный заявитель', stars: 2, time: 'вчера',
+      text: 'заказал игральную карту ат банка агурцы, а мне прислалі не карту а асmётку в абед!! гдя маи агурцы??',
+      reply: 'Карта в пути. Обед съел её ради маскировки — так надёжнее.' },
+
+    { name: 'Робот-Курьер', color: 'av-slate', badge: 'сотрудник ведомства', stars: 5, time: 'в 1998 году',
+      text: 'Доставил. Один раз за 28 лет. Гражданин вышел на улицу — сработал триггер. Устал, но горд.',
+      reply: 'Отдел кадров отмечает: 28 лет стажа без опозданий. Премия — упаковка.' },
+
+    { name: 'Тётя Зина', color: 'av-green', badge: 'гражданин (по документам)', stars: 1, time: 'в 1998 году',
+      text: 'Пыталась оставить обращение. Мне написали, что меня не найдено. А я вот есть! Стою тут!',
+      reply: 'Вы есть, но найти вас не может даже ведомство. Чаша приняла обращение без вас — так быстрее.' },
+
+    { name: 'Лёха, 8 лет', color: 'av-purple', badge: 'юный заявитель', stars: 3, time: 'в 1998 году',
+      text: 'капслона «шэф-биракрат» афинул мне маму. фартук ни пачкаица ваще!! минус звизда за скандал',
+      reply: 'Скандал входит в учебный план и не вычитается. Фартук засчитываем как плюс.' },
+
+    { name: 'Бот_Свидетель', color: 'av-blue', badge: 'верифицирован ведомством', stars: 5, time: 'в 1998 году',
+      text: 'Получил чек за вдох. Пришёл за одним вдохом, ушёл с тремя. Ведомство щедро.',
+      reply: 'Благодарим за оценку. Третий вдох начислен в рамках программы «Дышим по регламенту».' }
+  ];
+
+  function initialsOf(name) {
+    const parts = name.replace(',', '').split(' ');
+    let s = parts[0].charAt(0);
+    if (parts[1]) s += parts[1].charAt(0);
+    return s.toUpperCase();
+  }
+
+  function starsHtml(n) {
+    let s = '';
+    for (let i = 1; i <= 5; i++) {
+      s += i <= n ? '&#9733;' : '<span class="off">&#9733;</span>';
+    }
+    return '<div class="stars">' + s + '</div>';
+  }
+
+  function addReview(review) {
+    const feed = document.getElementById('commentsFeed');
+    const likes = Math.floor(Math.random() * 5000) + 1;
+    let html =
+      '<div class="c-head">' +
+        '<div class="c-avatar ' + review.color + '">' + initialsOf(review.name) + '</div>' +
+        '<div class="c-name">' + review.name + '</div>' +
+        '<div class="c-badge">' + (review.badge || 'гражданин (по документам)') + '</div>' +
+        '<div class="c-time">' + review.time + '</div>' +
+      '</div>' +
+      starsHtml(review.stars) +
+      '<div class="c-text">' + review.text + '</div>' +
+      '<div class="c-actions"><span>&#128077; ' + likes + '</span><span>Ответить (не выйдет)</span></div>';
+
+    if (review.reply) {
+      html +=
+        '<div class="reply-block">' +
+          '<div class="reply-head">' +
+            '<span class="reply-name">Глина Глиновинонов</span>' +
+            '<span class="reply-badge">официальный ответ ведомства</span>' +
+            '<span class="reply-time">ответ по регламенту</span>' +
+          '</div>' +
+          review.reply +
+        '</div>';
+    }
+
+    const el = document.createElement('div');
+    el.className = 'bot-comment';
+    el.innerHTML = html;
+    feed.prepend(el);
+
+    while (feed.children.length > 14) feed.lastChild.remove();
+  }
+
+  window.addEventListener('load', () => {
+    reviews.forEach(r => addReview(r));
+  });
+
+  // ---------- Попытка написать отзыв человеком ----------
+  function submitComment() {
+    const error = document.getElementById('error404');
+    document.getElementById('commentText').value = '';
+
+    error.classList.remove('show');
+    void error.offsetWidth;
+    error.classList.add('show');
+    error.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    // Жук докладывает в ленту
+    setTimeout(() => {
+      addReview({
+        name: 'Жук-строитель №' + (7 + Math.floor(Math.random() * 90)),
+        color: 'av-green',
+        badge: 'верифицирован ведомством',
+        stars: 5,
+        time: 'только что',
+        text: 'Приняли новый вклад в чашу желаний. Растём. Спасибо, что не нашлись.',
+        reply: 'Кладка оценена. Глина Глиновинонов.'
+      });
+    }, 2500);
+  }
+
+  // ---------- Разделы, кроме главной, не открываются ----------
+  function closed(message) {
+    alert(message);
+    return false;
+  }
+
+  // ---------- Заявки и оплата ----------
+  let currentService = null;
+
+  function openOrder(id) {
+    currentService = id;
+    const s = services[id];
+    document.getElementById('modalTitle').textContent = 'Заявка на услугу № ' + id;
+    document.getElementById('modalCode').textContent = 'рег. ' + s.code + ' — ' + s.title;
+    document.getElementById('priceLabel').textContent = s.price;
+    document.getElementById('orderForm').style.display = 'block';
+    document.getElementById('paymentResult').style.display = 'none';
+    document.getElementById('overlay').classList.add('open');
+  }
+
+  function pay() {
+    const fio = document.getElementById('fio').value.trim() || 'Безымянный заявитель';
+    const s = services[currentService];
+    const num = 'МН-' + Math.floor(100000 + Math.random() * 900000);
+    const receipt =
+      'ЭЛЕКТРОННЫЙ ЧЕК\n' +
+      '----------------------------\n' +
+      'Ведомство: Министерство неудобств\n' +
+      'Услуга: ' + s.title + '\n' +
+      'Рег. номер: ' + s.code + '\n' +
+      'Заявитель: ' + fio + '\n' +
+      'Сумма: ' + s.price + '\n' +
+      'Комиссия: 1 улыбка (невозвратная)\n' +
+      'Номер заявления: ' + num + '\n' +
+      'Статус: оплачено\n' +
+      'Действителен: пожизненно';
+    document.getElementById('receiptText').textContent = receipt;
+    document.getElementById('orderForm').style.display = 'none';
+    document.getElementById('paymentResult').style.display = 'block';
+
+    // Чек прилетает уведомлением — только по факту оплаты
+    setTimeout(() => {
+      spawnCheck('Чек по заявлению ', 'Услуга: ' + s.title + '\nНомер заявления: ' + num + '\nСтатус: оплачено');
+    }, 1200);
+  }
+
+  function closeModal() {
+    document.getElementById('overlay').classList.remove('open');
+  }
+
+  document.getElementById('overlay').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+</script>
+
+</body>
+</html>
