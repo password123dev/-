@@ -167,6 +167,20 @@
     border-radius: 10px;
   }
 
+  /* ---------- Юбилейное моргание на 50-й попытке смены темы ---------- */
+  @keyframes greenBlink {
+    0%, 100% { background: var(--page-bg); }
+    50%      { background: #1faa4b; }
+  }
+
+  body.green-blink {
+    animation: greenBlink 0.8s ease-in-out 12; /* 12 миганий по 0,8 с = около 10 секунд */
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body.green-blink { animation: none; }
+  }
+
   /* ---------- Навигация ---------- */
   nav { background: var(--dark-blue); }
 
@@ -294,6 +308,7 @@
   }
 
   .service-card {
+    position: relative;
     border: 1px solid var(--border);
     border-top: 4px solid var(--blue);
     border-radius: 4px;
@@ -302,6 +317,47 @@
     display: flex;
     flex-direction: column;
     transition: background 0.4s;
+  }
+
+  /* ---------- Отметка «Куплено»: видна при наведении ---------- */
+  .purchased-badge {
+    position: absolute;
+    top: 12px; right: 12px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    padding: 4px 12px 4px 5px;
+    border-radius: 20px;
+    box-shadow: 0 2px 8px rgba(13, 76, 209, 0.35);
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+    z-index: 2;
+  }
+
+  .purchased-badge .tick {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px; height: 18px;
+    background: #fff;
+    color: var(--blue);
+    border-radius: 50%;
+    font-size: 12px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .service-card.purchased:hover .purchased-badge,
+  .service-card.purchased:focus-within .purchased-badge {
+    opacity: 1;
+    transform: translateY(0);
   }
 
   .service-card .doc-code {
@@ -828,6 +884,7 @@
   <div class="services-grid" id="services">
 
     <div class="service-card">
+      <div class="purchased-badge" id="purchBadge1"><span class="tick">&#10003;</span>Куплено</div>
       <div class="doc-code">Услуга № 1 &middot; рег. МН-001/2026</div>
       <h4>Электронный чек за получение кислорода в лёгкие</h4>
       <p>Чек формируется автоматически при каждом вдохе. Дубликат первого вдоха не выдаётся.</p>
@@ -836,6 +893,7 @@
     </div>
 
     <div class="service-card">
+      <div class="purchased-badge" id="purchBadge2"><span class="tick">&#10003;</span>Куплено</div>
       <div class="doc-code">Услуга № 2 &middot; рег. МН-002/2026</div>
       <h4>Пожизненный доступ к доступному</h4>
       <p>Перечень доступного утверждается комиссией по доступному. Пока доступен только сам доступ.</p>
@@ -844,6 +902,7 @@
     </div>
 
     <div class="service-card">
+      <div class="purchased-badge" id="purchBadge3"><span class="tick">&#10003;</span>Куплено</div>
       <div class="doc-code">Услуга № 3 &middot; рег. МН-003/2026</div>
       <h4>Разрешение на потребление H&#8322;O</h4>
       <p>Выдаётся после утверждения бланка. Бланк доступен после утверждения разрешения.</p>
@@ -852,6 +911,7 @@
     </div>
 
     <div class="service-card">
+      <div class="purchased-badge" id="purchBadge4"><span class="tick">&#10003;</span>Куплено</div>
       <div class="doc-code">Услуга № 4 &middot; рег. МН-004/2026</div>
       <h4>Курс по готовке документов к жарке и варке</h4>
       <p>По окончании выдаётся сертификат «Шеф-бюрократ» и фартук с мокрой печатью.</p>
@@ -860,6 +920,7 @@
     </div>
 
     <div class="service-card">
+      <div class="purchased-badge" id="purchBadge5"><span class="tick">&#10003;</span>Куплено</div>
       <div class="doc-code">Услуга № 5 &middot; рег. МН-005/2026</div>
       <h4>Заказ чистого кислорода без упаковки</h4>
       <p>Доставка при выходе заказчика на улицу. Курьер находится на улице с 1998 года.</p>
@@ -868,6 +929,7 @@
     </div>
 
     <div class="service-card">
+      <div class="purchased-badge" id="purchBadge6"><span class="tick">&#10003;</span>Куплено</div>
       <div class="doc-code">Услуга № 6 &middot; рег. МН-006/2026</div>
       <h4>Заказ игральной карты от банка «Огурцы»</h4>
       <p>Дебетовая шестёрка червей с гравировкой. Кэшбэк — козырями. Обслуживание — пас.</p>
@@ -876,6 +938,7 @@
     </div>
 
     <div class="service-card">
+      <div class="purchased-badge" id="purchBadge7"><span class="tick">&#10003;</span>Куплено</div>
       <div class="doc-code">Услуга № 7 &middot; рег. МН-007/2026</div>
       <h4>Срочная медицинская помощь на Нептуне</h4>
       <p>Бригада выезжает немедленно после открытия планетарного филиала. Филиал на стадии согласования.</p>
@@ -884,6 +947,7 @@
     </div>
 
     <div class="service-card">
+      <div class="purchased-badge" id="purchBadge8"><span class="tick">&#10003;</span>Куплено</div>
       <div class="doc-code">Услуга № 8 &middot; рег. МН-008/2026</div>
       <h4>ОбмАн денег</h4>
       <p>Прописная «А» внутри слова — официальная реквизитная особенность услуги. Обмен денег на менее деньги.</p>
@@ -1021,6 +1085,15 @@
   // ---------- Смена темы: срабатывает только при второй попытке ----------
   let themeAttempts = 0;
   let msgTimer = null;
+  let greenBlinkTimer = null;
+
+  function startGreenBlink() {
+    document.body.classList.remove('green-blink');
+    void document.body.offsetWidth; /* перезапуск анимации */
+    document.body.classList.add('green-blink');
+    clearTimeout(greenBlinkTimer);
+    greenBlinkTimer = setTimeout(() => document.body.classList.remove('green-blink'), 10500);
+  }
 
   function showThemeMsg(html) {
     const box = document.getElementById('themeMsg');
@@ -1045,11 +1118,15 @@
     } else {
       // Вторая попытка: меняем тему
       const dark = document.body.classList.toggle('dark');
-      showThemeMsg(
-        dark
-          ? '<b>Тема переключена на тёмную.</b> Переключение выполнено со второй попытки. Регламент доволен, заявитель обязан доволен тоже.'
-          : '<b>Тема переключена на светлую.</b> Переключение выполнено со второй попытки. Вернуться назад можно будет тоже со второй.'
-      );
+      let msg = dark
+        ? '<b>Тема переключена на тёмную.</b> Переключение выполнено со второй попытки. Регламент доволен, заявитель обязан доволен тоже.'
+        : '<b>Тема переключена на светлую.</b> Переключение выполнено со второй попытки. Вернуться назад можно будет тоже со второй.';
+
+      if (themeAttempts === 50) {
+        msg += ' <b>Попытка № 50 — юбилейная!</b> В честь неё фон портала моргает зелёным ровно 10 секунд. Это не сбой, это ведомственный салют.';
+        startGreenBlink();
+      }
+      showThemeMsg(msg);
     }
   }
 
@@ -1221,6 +1298,7 @@
       'Номер заявления: ' + num + '\n' +
       'Статус: оплачено\n' +
       'Действителен: пожизненно';
+    markPurchased(currentService);
     document.getElementById('receiptText').textContent = receipt;
     document.getElementById('orderForm').style.display = 'none';
     document.getElementById('paymentResult').style.display = 'block';
@@ -1229,6 +1307,13 @@
     setTimeout(() => {
       spawnCheck('Чек по заявлению ', 'Услуга: ' + s.title + '\nНомер заявления: ' + num + '\nСтатус: оплачено');
     }, 1200);
+  }
+
+  // ---------- Отметка «Куплено» на карточке оплаченной услуги ----------
+  function markPurchased(id) {
+    const badge = document.getElementById('purchBadge' + id);
+    const card = badge ? badge.closest('.service-card') : null;
+    if (card) card.classList.add('purchased');
   }
 
   function closeModal() {
