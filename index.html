@@ -167,6 +167,39 @@
     border-radius: 10px;
   }
 
+  /* ---------- Кнопки «Войти» и «Зарегистрироваться» ---------- */
+  .auth-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 8px;
+  }
+
+  .btn-auth {
+    padding: 6px 14px;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-login {
+    background: var(--blue);
+    color: #fff;
+    border: none;
+  }
+
+  .btn-login:hover { background: var(--dark-blue); }
+
+  .btn-register {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .btn-register:hover { border-color: var(--blue); color: var(--blue); }
+
   /* ---------- Юбилейное моргание на 50-й попытке смены темы ---------- */
   @keyframes greenBlink {
     0%, 100% { background: var(--page-bg); }
@@ -754,6 +787,42 @@
   .fake-price .amount { font-size: 1.4em; color: var(--blue); font-weight: bold; }
   .fake-price b { color: var(--text); }
 
+  /* ---------- Ошибка при пустых полях заявки ---------- */
+  .modal input.field-error {
+    border-color: var(--red);
+    background: var(--load-bg);
+    animation: errShake 0.45s ease;
+  }
+
+  @keyframes errShake {
+    0%, 100% { transform: translateX(0); }
+    20%      { transform: translateX(-7px); }
+    40%      { transform: translateX(7px); }
+    60%      { transform: translateX(-5px); }
+    80%      { transform: translateX(5px); }
+  }
+
+  .order-error {
+    display: none;
+    margin-top: 14px;
+    border: 1px solid var(--red);
+    border-left: 5px solid var(--red);
+    background: var(--load-bg);
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--muted);
+    border-radius: 3px;
+    animation: errPop 0.35s ease;
+  }
+
+  .order-error.show { display: block; }
+  .order-error b { color: var(--red); }
+
+  @keyframes errPop {
+    from { opacity: 0; transform: scale(0.96); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
   .btn-pay {
     width: 100%;
     margin-top: 16px;
@@ -801,6 +870,45 @@
     color: var(--muted);
   }
 
+  /* ---------- Сообщения входа и регистрации ---------- */
+  .auth-msg {
+    display: none;
+    margin-top: 14px;
+    padding: 10px 14px;
+    font-size: 13px;
+    border-radius: 3px;
+    animation: errPop 0.35s ease;
+  }
+
+  .auth-msg.show { display: block; }
+  .auth-msg b { color: var(--text); }
+
+  .auth-msg.ok {
+    border: 1px solid #2e8b57;
+    border-left: 5px solid #2e8b57;
+    background: #e6f4ec;
+    color: #1c4a33;
+  }
+
+  body.dark .auth-msg.ok { background: #1d3328; color: #a9d8bd; }
+
+  .auth-msg.err {
+    border: 1px solid var(--red);
+    border-left: 5px solid var(--red);
+    background: var(--load-bg);
+    color: var(--muted);
+  }
+
+  .auth-msg.err b { color: var(--red); }
+
+  .auth-msg.shake { animation: errShake 0.45s ease; }
+
+  .auth-hint {
+    font-size: 11px;
+    color: var(--muted-3);
+    margin-top: 10px;
+  }
+
   /* ---------- Подвал ---------- */
   footer {
     background: var(--dark-blue);
@@ -811,6 +919,133 @@
   }
 
   footer .footer-line { margin: 4px 0; }
+
+  /* ---------- Рекламный баннер банка «Огурцы» ---------- */
+  .cucumber-ad {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    z-index: 150;
+    width: 300px;
+    max-width: calc(100vw - 40px);
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left: 5px solid #2e8b57;
+    border-radius: 6px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    padding: 14px 16px;
+    font-size: 13px;
+    transform: translateY(150%);
+    opacity: 0;
+    transition: transform 0.6s ease, opacity 0.6s ease, background 0.4s;
+  }
+
+  .cucumber-ad.visible {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .cucumber-ad.hidden-ad {
+    transform: translateY(150%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cucumber-ad .ad-close {
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: var(--muted-3);
+    font-size: 16px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 2px;
+  }
+
+  .cucumber-ad .ad-close:hover { color: var(--red); }
+
+  .cucumber-ad .ad-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .cucumber-ad .ad-logo {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #2e8b57;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  .cucumber-ad .ad-name {
+    font-weight: bold;
+    color: var(--text);
+    font-size: 14px;
+  }
+
+  .cucumber-ad .ad-tag {
+    font-size: 11px;
+    color: var(--muted-3);
+  }
+
+  .cucumber-ad .ad-slogan {
+    font-weight: bold;
+    color: #2e8b57;
+    font-size: 15px;
+    margin: 6px 0;
+  }
+
+  .cucumber-ad .ad-text {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+
+  .cucumber-ad .ad-btn {
+    width: 100%;
+    background: #2e8b57;
+    color: #fff;
+    border: none;
+    padding: 9px;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .cucumber-ad .ad-btn:hover { opacity: 0.85; }
+
+  .cucumber-ad .ad-fine {
+    margin-top: 8px;
+    font-size: 10px;
+    color: var(--muted-3);
+    line-height: 1.4;
+  }
+
+  /* Слегка покачивается, как огурец в рассоле */
+  .cucumber-ad.visible .ad-logo {
+    animation: pickleFloat 3s ease-in-out infinite;
+  }
+
+  @keyframes pickleFloat {
+    0%, 100% { transform: rotate(0deg); }
+    25%      { transform: rotate(-6deg); }
+    75%      { transform: rotate(6deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cucumber-ad.visible .ad-logo { animation: none; }
+  }
 
   @media (max-width: 900px) {
     .comments-layout { grid-template-columns: 1fr; }
@@ -844,10 +1079,14 @@
     </div>
     <div class="header-right">
       Рег. свидетельство: <span class="reg-number">МН-000-ХА0С</span><br>
-      Версия портала: 0.08<br>
+      Версия портала: 0.11<br>
       Входящих чеков: <span class="check-counter" id="checkCounter">0</span><br>
       <span class="attempts-badge">Попыток смены темы: <b id="attemptCount">0</b></span><br>
       <button class="btn-theme" onclick="toggleTheme()">Сменить тему</button>
+      <div class="auth-buttons">
+        <button class="btn-auth btn-login" onclick="openLogin()">Войти</button>
+        <button class="btn-auth btn-register" onclick="openRegister()">Зарегистрироваться</button>
+      </div>
     </div>
   </div>
 </header>
@@ -1021,6 +1260,8 @@
         Комиссия ведомства: 1 улыбка (не возвращается)
       </div>
 
+      <div class="order-error" id="orderError"></div>
+
       <button class="btn-pay" onclick="pay()">Оплатить</button>
       <button class="btn-cancel" onclick="closeModal()">Отменить заявление</button>
     </div>
@@ -1035,11 +1276,93 @@
   </div>
 </div>
 
+<!-- Модальное окно входа -->
+<div class="modal-overlay" id="loginOverlay">
+  <div class="modal">
+    <h3>Вход в личный кабинет</h3>
+    <div class="modal-sub">Личный кабинет откроется после окончания загрузки. Вход — пожизненный.</div>
+
+    <label for="loginName">Логин заявителя</label>
+    <input type="text" id="loginName" placeholder="например, жук_строитель_99">
+
+    <label for="loginPass">Пароль</label>
+    <input type="password" id="loginPass" placeholder="не менее 1 символа (по регламенту)">
+
+    <div class="auth-msg err" id="loginError"></div>
+    <div class="auth-msg ok" id="loginOk"></div>
+
+    <button class="btn-pay" onclick="doLogin()">Войти</button>
+    <button class="btn-cancel" onclick="closeLogin()">Отменить вход</button>
+
+    <div class="auth-hint">
+      Забыли пароль? Он у вас был. Точнее, он ещё не заведён — заведите его через регистрацию.
+    </div>
+  </div>
+</div>
+
+<!-- Модальное окно регистрации -->
+<div class="modal-overlay" id="registerOverlay">
+  <div class="modal">
+    <h3>Регистрация заявителя</h3>
+    <div class="modal-sub">Регистрация бесплатна. Издержки компенсируются неудобствами.</div>
+
+    <label for="regName">Фамилия и имя</label>
+    <input type="text" id="regName" placeholder="Иванов Иван">
+
+    <label for="regLogin">Придумайте логин</label>
+    <input type="text" id="regLogin" placeholder="например, недовольный_1998">
+
+    <label for="regPass">Придумайте пароль</label>
+    <input type="password" id="regPass" placeholder="минимум 1 символ (по регламенту)">
+
+    <label for="regInconvenience">Характерный вид ваших неудобств</label>
+    <select id="regInconvenience">
+      <option>Очереди</option>
+      <option>Ожидание загрузки</option>
+      <option>Бюрократия</option>
+      <option>Курьеры из 1998 года</option>
+      <option>Все вышеперечисленные</option>
+    </select>
+
+    <div class="auth-msg err" id="regError"></div>
+    <div class="auth-msg ok" id="regOk"></div>
+
+    <button class="btn-pay" onclick="doRegister()">Зарегистрироваться</button>
+    <button class="btn-cancel" onclick="closeRegister()">Отменить регистрацию</button>
+
+    <div class="auth-hint">
+      Нажимая кнопку, вы соглашаетесь с регламентом № ∞. Он всё равно не согласится.
+    </div>
+  </div>
+</div>
+
 <footer>
   <div class="footer-line">&copy; Министерство неудобств. Все права неудобны и защищены неудобным способом.</div>
   <div class="footer-line">Портал работает круглосуточно. Окончание работы: пожизненное.</div>
   <div class="footer-line">На отзывы отвечает Глина Глиновинонов. Отвечает искренне, насколько позволяет инструкция.</div>
 </footer>
+
+<!-- Баннер банка «Огурцы»: живёт в углу, контент не накрывает -->
+<div class="cucumber-ad" id="cucumberAd">
+  <button class="ad-close" onclick="closeCucumberAd()" title="Закрыть">&#10005;</button>
+  <div class="ad-head">
+    <div class="ad-logo">&#129361;</div>
+    <div>
+      <div class="ad-name">Банк «Огурцы»</div>
+      <div class="ad-tag">партнёр Министерства неудобств</div>
+    </div>
+  </div>
+  <div class="ad-slogan">Банк — а огурцов солёных!</div>
+  <div class="ad-text">
+    Откройте дебетовую шестёрку червей. Кэшбэк — козырями, обслуживание — пас.
+    Ставка по вкладу: 1 бочка рассола в год.
+  </div>
+  <button class="ad-btn" onclick="cucumberApply()">Выпустить карту</button>
+  <div class="ad-fine">
+    Реклама. Банк не является банком, огурцы не являются гарантией.
+    Условия уточняйте в отделении на дне бочки. 18+ огурцов.
+  </div>
+</div>
 
 <script>
   const services = {
@@ -1052,6 +1375,21 @@
     7: { title: 'Срочная медицинская помощь на Нептуне', code: 'МН-007/2026', price: '4,16 светового часа' },
     8: { title: 'ОбмАн денег', code: 'МН-008/2026', price: 'ваши деньги (безвозвратно)' }
   };
+
+  // ---------- 10 вариантов ошибки для пустых полей ----------
+  const errorPhrases = [
+    'Тут пусто. Совсем пусто. Даже неудобно как-то.',
+    'Поле пустое. Заявление без текста — это не заявление, это молчание. Молчание регламентом не оплачивается.',
+    'Мы прочитали. Там ничего не было. Мы перечитали. Там по-прежнему ничего.',
+    'Заявитель не представился, неудобство не предъявлено. Оплата отменена вежливо, но твёрдо.',
+    'Пустые поля detected. Обнаружено два. Или одно. В общем, минимум одно.',
+    'Чек не выпущен: писать нечего, платить не за что, возвращаться — куда угодно.',
+    'Заявка пуста, как хранилище ведомственных идей. А идеи, между прочим, есть.',
+    'Система предупреждает: пустота в полях не является синонимом лаконичности.',
+    'В поле было пусто. В поле осталось пусто. Поля разочарованы.',
+    'Комиссия рассмотрела ваше пустое заявление и постановила: пусто. Подписано. Скреплено.'
+  ];
+  let errorIndex = 0;
 
   // ---------- Чеки: только по факту оплаты ----------
   let checkCount = 0;
@@ -1280,10 +1618,51 @@
     document.getElementById('orderForm').style.display = 'block';
     document.getElementById('paymentResult').style.display = 'none';
     document.getElementById('overlay').classList.add('open');
+    // При открытии новой заявки ошибка и подсветка сбрасываются
+    document.getElementById('orderError').classList.remove('show');
+    document.getElementById('fio').classList.remove('field-error');
+    document.getElementById('docNum').classList.remove('field-error');
   }
 
   function pay() {
-    const fio = document.getElementById('fio').value.trim() || 'Безымянный заявитель';
+    const fioField = document.getElementById('fio');
+    const docField = document.getElementById('docNum');
+    const fio = fioField.value.trim();
+    const docNum = docField.value.trim();
+    const errorBox = document.getElementById('orderError');
+
+    // ---------- Проверка на пустые поля ----------
+    if (!fio || !docNum) {
+      const emptyFields = [fioField, docField].filter(f => !f.value.trim());
+
+      emptyFields.forEach(field => {
+        field.classList.remove('field-error');
+        void field.offsetWidth;      // перезапуск анимации тряски
+        field.classList.add('field-error');
+      });
+
+      // Каждый раз — следующая фраза из десяти, по кругу
+      const phrase = errorPhrases[errorIndex];
+      errorIndex = (errorIndex + 1) % errorPhrases.length;
+
+      const where = emptyFields.length === 2
+        ? 'Оба поля пусты. '
+        : 'Поле «' + (fio ? 'Номер предъявленного неудобства' : 'Фамилия и имя заявителя') + '» пусто. ';
+
+      errorBox.innerHTML = '<b>Оплата отклонена.</b> ' + where + phrase;
+      errorBox.classList.remove('show');
+      void errorBox.offsetWidth;
+      errorBox.classList.add('show');
+
+      // Оплата не проходит, чек не формируется
+      return;
+    }
+
+    // ---------- Ошибку снимаем при успешной оплате ----------
+    fioField.classList.remove('field-error');
+    docField.classList.remove('field-error');
+    errorBox.classList.remove('show');
+
     const s = services[currentService];
     const num = 'МН-' + Math.floor(100000 + Math.random() * 900000);
     const receipt =
@@ -1293,17 +1672,18 @@
       'Услуга: ' + s.title + '\n' +
       'Рег. номер: ' + s.code + '\n' +
       'Заявитель: ' + fio + '\n' +
+      'Номер предъявленного неудобства: ' + docNum + '\n' +
       'Сумма: ' + s.price + '\n' +
       'Комиссия: 1 улыбка (невозвратная)\n' +
       'Номер заявления: ' + num + '\n' +
       'Статус: оплачено\n' +
       'Действителен: пожизненно';
+
     markPurchased(currentService);
     document.getElementById('receiptText').textContent = receipt;
     document.getElementById('orderForm').style.display = 'none';
     document.getElementById('paymentResult').style.display = 'block';
 
-    // Чек прилетает уведомлением — только по факту оплаты
     setTimeout(() => {
       spawnCheck('Чек по заявлению ', 'Услуга: ' + s.title + '\nНомер заявления: ' + num + '\nСтатус: оплачено');
     }, 1200);
@@ -1323,6 +1703,121 @@
   document.getElementById('overlay').addEventListener('click', function(e) {
     if (e.target === this) closeModal();
   });
+
+  // ---------- Вход и регистрация ----------
+  function openLogin() {
+    document.getElementById('loginOverlay').classList.add('open');
+    document.getElementById('loginError').classList.remove('show');
+    document.getElementById('loginOk').classList.remove('show');
+  }
+
+  function closeLogin() {
+    document.getElementById('loginOverlay').classList.remove('open');
+  }
+
+  function doLogin() {
+    const nameField = document.getElementById('loginName');
+    const passField = document.getElementById('loginPass');
+    const errBox = document.getElementById('loginError');
+
+    const shakeIt = (box) => {
+      box.classList.remove('show', 'shake');
+      void box.offsetWidth;
+      box.classList.add('show', 'shake');
+    };
+
+    // Пустые поля — трясём, как при оплате
+    if (!nameField.value.trim() || !passField.value.trim()) {
+      const empty = [nameField, passField].filter(f => !f.value.trim());
+      empty.forEach(f => {
+        f.classList.remove('field-error');
+        void f.offsetWidth;
+        f.classList.add('field-error');
+      });
+      errBox.innerHTML = '<b>Вход отклонён.</b> Логин или пароль пусты. Пустой вход — это не вход, это намерение.';
+      shakeIt(errBox);
+      return;
+    }
+
+    // Данные введены — но аккаунт всё равно не найден. Таков регламент.
+    errBox.innerHTML =
+      '<b>Вход не выполнен.</b> Пользователь «' + nameField.value.trim().replace(/</g, '&lt;') +
+      '» не найден в реестре. Реестр откроется после окончания загрузки. Попробуйте зарегистрироваться.';
+    shakeIt(errBox);
+  }
+
+  function openRegister() {
+    document.getElementById('registerOverlay').classList.add('open');
+    document.getElementById('regError').classList.remove('show');
+    document.getElementById('regOk').classList.remove('show');
+  }
+
+  function closeRegister() {
+    document.getElementById('registerOverlay').classList.remove('open');
+  }
+
+  function doRegister() {
+    const nameF = document.getElementById('regName');
+    const loginF = document.getElementById('regLogin');
+    const passF = document.getElementById('regPass');
+    const errBox = document.getElementById('regError');
+    const okBox = document.getElementById('regOk');
+
+    if (!nameF.value.trim() || !loginF.value.trim() || !passF.value.trim()) {
+      const empty = [nameF, loginF, passF].filter(f => !f.value.trim());
+      empty.forEach(f => {
+        f.classList.remove('field-error');
+        void f.offsetWidth;
+        f.classList.add('field-error');
+      });
+      errBox.innerHTML = '<b>Регистрация отклонена.</b> Пустые поля не регистрируются. Пустое имя — это не имя.';
+      errBox.classList.remove('show', 'shake');
+      void errBox.offsetWidth;
+      errBox.classList.add('show', 'shake');
+      return;
+    }
+
+    const regNum = 'МН-РГ-' + Math.floor(10000 + Math.random() * 90000);
+    okBox.innerHTML =
+      '<b>Вы зарегистрированы!</b> Свидетельство № ' + regNum +
+      ' внесено в реестр, который сам внесёт себя в реестр, когда закончит загрузка. Добро пожаловать в неудобства.';
+    errBox.classList.remove('show');
+    okBox.classList.remove('show');
+    void okBox.offsetWidth;
+    okBox.classList.add('show');
+
+    // Уведомление-чек о регистрации
+    setTimeout(() => {
+      spawnCheck('Свидетельство о регистрации ', 'Номер: ' + regNum + '\nСтатус: зарегистрировано\nДействует: пожизненно');
+    }, 1000);
+  }
+
+  // Клик по тёмному фону закрывает оба окна
+  document.getElementById('loginOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeLogin();
+  });
+  document.getElementById('registerOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeRegister();
+  });
+
+  // ---------- Баннер банка «Огурцы» ----------
+  // Появляется в углу через 2,5 секунды после загрузки — в пустое место,
+  // контент страницы не накрывает.
+  setTimeout(() => {
+    document.getElementById('cucumberAd').classList.add('visible');
+  }, 2500);
+
+  function closeCucumberAd() {
+    const ad = document.getElementById('cucumberAd');
+    ad.classList.remove('visible');
+    ad.classList.add('hidden-ad');
+  }
+
+  function cucumberApply() {
+    // Заявку на карту обрабатывает основная модалка — услуга № 6
+    closeCucumberAd();
+    openOrder(6);
+  }
 </script>
 
 </body>
