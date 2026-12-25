@@ -407,6 +407,29 @@
   .service-card .term { font-size: 12px; color: var(--muted-3); margin: 10px 0; }
   .service-card .term b { color: var(--red); }
 
+  /* ---------- Рейтинг услуги: звёзды + средняя оценка ---------- */
+  .service-card .rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0 2px;
+  }
+
+  .service-card .rating .stars {
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: #f5b301;
+  }
+
+  .service-card .rating .stars .off { color: var(--border); }
+
+  .service-card .rating .rate-num {
+    font-size: 12px;
+    color: var(--muted-2);
+  }
+
+  .service-card .rating .rate-num b { color: var(--text); }
+
   .btn-order {
     align-self: flex-start;
     background: var(--blue);
@@ -1025,13 +1048,6 @@
 
   .cucumber-ad .ad-btn:hover { opacity: 0.85; }
 
-  .cucumber-ad .ad-fine {
-    margin-top: 8px;
-    font-size: 10px;
-    color: var(--muted-3);
-    line-height: 1.4;
-  }
-
   /* Слегка покачивается, как огурец в рассоле */
   .cucumber-ad.visible .ad-logo {
     animation: pickleFloat 3s ease-in-out infinite;
@@ -1045,6 +1061,83 @@
 
   @media (prefers-reduced-motion: reduce) {
     .cucumber-ad.visible .ad-logo { animation: none; }
+  }
+
+  /* ---------- Квадратная реклама «Огурцы» 5×5 см на фоне ---------- */
+  /* 5 см при 96 dpi = 189 px */
+  .cucumber-window {
+    position: fixed;
+    top: 90px;
+    right: 20px;
+    z-index: 140;
+    width: 189px;
+    height: 189px;
+    background: #2e8b57;
+    border: 3px solid #1f6340;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    color: #fff;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px 10px;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .cucumber-window.visible {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .cucumber-window.hidden-win {
+    opacity: 0;
+    transform: translateY(-20px);
+    pointer-events: none;
+  }
+
+  .cucumber-window .win-close {
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    background: none;
+    border: none;
+    color: #cfe6d8;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 2px;
+    line-height: 1;
+  }
+
+  .cucumber-window .win-close:hover { color: #fff; }
+
+  .cucumber-window .win-logo { font-size: 34px; margin-bottom: 4px; }
+  .cucumber-window .win-name { font-weight: bold; font-size: 14px; letter-spacing: 0.5px; }
+  .cucumber-window .win-slogan { font-size: 12px; font-weight: bold; margin: 6px 0; color: #fdfbe8; }
+  .cucumber-window .win-note { font-size: 9px; opacity: 0.8; margin-top: 6px; line-height: 1.3; }
+
+  .cucumber-window .win-btn {
+    margin-top: 8px;
+    background: #fff;
+    color: #1f6340;
+    border: none;
+    padding: 6px 14px;
+    font-size: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 3px;
+    text-transform: uppercase;
+  }
+
+  .cucumber-window .win-btn:hover { opacity: 0.85; }
+
+  /* Окошко только на ПК: на узких экранах не показываем */
+  @media (max-width: 900px) {
+    .cucumber-window { display: none !important; }
   }
 
   @media (max-width: 900px) {
@@ -1079,7 +1172,7 @@
     </div>
     <div class="header-right">
       Рег. свидетельство: <span class="reg-number">МН-000-ХА0С</span><br>
-      Версия портала: 0.11<br>
+      Версия портала: 0.12<br>
       Входящих чеков: <span class="check-counter" id="checkCounter">0</span><br>
       <span class="attempts-badge">Попыток смены темы: <b id="attemptCount">0</b></span><br>
       <button class="btn-theme" onclick="toggleTheme()">Сменить тему</button>
@@ -1128,6 +1221,10 @@
       <h4>Электронный чек за получение кислорода в лёгкие</h4>
       <p>Чек формируется автоматически при каждом вдохе. Дубликат первого вдоха не выдаётся.</p>
       <div class="term">Срок оказания: <b>от одного вдоха</b></div>
+      <div class="rating">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="rate-num">Ср. оценка: <b>5</b> из 5</div>
+      </div>
       <button class="btn-order" onclick="openOrder(1)">Оформить</button>
     </div>
 
@@ -1137,6 +1234,10 @@
       <h4>Пожизненный доступ к доступному</h4>
       <p>Перечень доступного утверждается комиссией по доступному. Пока доступен только сам доступ.</p>
       <div class="term">Срок оказания: <b>пожизненно, без права на претензии</b></div>
+      <div class="rating">
+        <div class="stars">&#9733;&#9733;<span class="off">&#9733;</span><span class="off">&#9733;</span><span class="off">&#9733;</span></div>
+        <div class="rate-num">Ср. оценка: <b>2</b> из 5</div>
+      </div>
       <button class="btn-order" onclick="openOrder(2)">Оформить</button>
     </div>
 
@@ -1146,6 +1247,10 @@
       <h4>Разрешение на потребление H&#8322;O</h4>
       <p>Выдаётся после утверждения бланка. Бланк доступен после утверждения разрешения.</p>
       <div class="term">Срок оказания: <b>3 рабочих года</b></div>
+      <div class="rating">
+        <div class="stars">&#9733;<span class="off">&#9733;</span><span class="off">&#9733;</span><span class="off">&#9733;</span><span class="off">&#9733;</span></div>
+        <div class="rate-num">Ср. оценка: <b>1</b> из 5</div>
+      </div>
       <button class="btn-order" onclick="openOrder(3)">Оформить</button>
     </div>
 
@@ -1155,6 +1260,10 @@
       <h4>Курс по готовке документов к жарке и варке</h4>
       <p>По окончании выдаётся сертификат «Шеф-бюрократ» и фартук с мокрой печатью.</p>
       <div class="term">Срок оказания: <b>2 семестра и один скандал</b></div>
+      <div class="rating">
+        <div class="stars">&#9733;&#9733;&#9733;<span class="off">&#9733;</span><span class="off">&#9733;</span></div>
+        <div class="rate-num">Ср. оценка: <b>3</b> из 5</div>
+      </div>
       <button class="btn-order" onclick="openOrder(4)">Оформить</button>
     </div>
 
@@ -1164,6 +1273,10 @@
       <h4>Заказ чистого кислорода без упаковки</h4>
       <p>Доставка при выходе заказчика на улицу. Курьер находится на улице с 1998 года.</p>
       <div class="term">Срок доставки: <b>при выходе на улицу</b></div>
+      <div class="rating">
+        <div class="stars">&#9733;&#9733;<span class="off">&#9733;</span><span class="off">&#9733;</span><span class="off">&#9733;</span></div>
+        <div class="rate-num">Ср. оценка: <b>2</b> из 5</div>
+      </div>
       <button class="btn-order" onclick="openOrder(5)">Оформить</button>
     </div>
 
@@ -1173,6 +1286,10 @@
       <h4>Заказ игральной карты от банка «Огурцы»</h4>
       <p>Дебетовая шестёрка червей с гравировкой. Кэшбэк — козырями. Обслуживание — пас.</p>
       <div class="term">Срок выпуска карты: <b>до следующего козыря</b></div>
+      <div class="rating">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;<span class="off">&#9733;</span></div>
+        <div class="rate-num">Ср. оценка: <b>4</b> из 5</div>
+      </div>
       <button class="btn-order" onclick="openOrder(6)">Оформить</button>
     </div>
 
@@ -1182,6 +1299,10 @@
       <h4>Срочная медицинская помощь на Нептуне</h4>
       <p>Бригада выезжает немедленно после открытия планетарного филиала. Филиал на стадии согласования.</p>
       <div class="term">Время прибытия: <b>4,16 светового часа</b></div>
+      <div class="rating">
+        <div class="stars"><span class="off">&#9733;</span><span class="off">&#9733;</span><span class="off">&#9733;</span><span class="off">&#9733;</span><span class="off">&#9733;</span></div>
+        <div class="rate-num">Ср. оценка: <b>0</b> из 5</div>
+      </div>
       <button class="btn-order" onclick="openOrder(7)">Оформить</button>
     </div>
 
@@ -1191,6 +1312,10 @@
       <h4>ОбмАн денег</h4>
       <p>Прописная «А» внутри слова — официальная реквизитная особенность услуги. Обмен денег на менее деньги.</p>
       <div class="term">Срок оказания: <b>мгновенно и безвозвратно</b></div>
+      <div class="rating">
+        <div class="stars"><span class="off">&#9733;</span><span class="off">&#9733;</span><span class="off">&#9733;</span><span class="off">&#9733;</span><span class="off">&#9733;</span></div>
+        <div class="rate-num">Ср. оценка: <b>1</b> из 5 (поставил юрист)</div>
+      </div>
       <button class="btn-order" onclick="openOrder(8)">Оформить</button>
     </div>
 
@@ -1358,10 +1483,16 @@
     Ставка по вкладу: 1 бочка рассола в год.
   </div>
   <button class="ad-btn" onclick="cucumberApply()">Выпустить карту</button>
-  <div class="ad-fine">
-    Реклама. Банк не является банком, огурцы не являются гарантией.
-    Условия уточняйте в отделении на дне бочки. 18+ огурцов.
-  </div>
+</div>
+
+<!-- Квадратное рекламное окошко банка «Огурцы» 5×5 см (только ПК) -->
+<div class="cucumber-window" id="cucumberWindow">
+  <button class="win-close" onclick="closeCucumberWindow()" title="Закрыть">&#10005;</button>
+  <div class="win-logo">&#129361;</div>
+  <div class="win-name">Банк «Огурцы»</div>
+  <div class="win-slogan">Банк — а огурцов солёных!</div>
+  <div class="win-note">Ставка по вкладу: 1 бочка рассола в год</div>
+  <button class="win-btn" onclick="cucumberWindowApply()">Подробнее</button>
 </div>
 
 <script>
@@ -1816,6 +1947,25 @@
   function cucumberApply() {
     // Заявку на карту обрабатывает основная модалка — услуга № 6
     closeCucumberAd();
+    openOrder(6);
+  }
+
+  // ---------- Квадратное окошко «Огурцы» 5×5 см ----------
+  // Появляется на фоне через 6 секунд — позже углового баннера, чтобы
+  // реклама не сыпалась разом. Только на ПК (шире 900 px).
+  setTimeout(() => {
+    if (window.innerWidth > 900) {
+      document.getElementById('cucumberWindow').classList.add('visible');
+    }
+  }, 6000);
+
+  function closeCucumberWindow() {
+    document.getElementById('cucumberWindow').classList.remove('visible');
+    document.getElementById('cucumberWindow').classList.add('hidden-win');
+  }
+
+  function cucumberWindowApply() {
+    closeCucumberWindow();
     openOrder(6);
   }
 </script>
