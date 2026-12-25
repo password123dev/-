@@ -49,6 +49,35 @@
     transition: background 0.4s, color 0.4s;
   }
 
+  /* ---------- Плашка имени пользователя в левом верхнем углу ---------- */
+  .user-corner {
+    position: fixed;
+    top: 6px;
+    left: 12px;
+    z-index: 500;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    background: var(--dark-blue);
+    color: #fff;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  }
+
+  .user-corner.visible { display: flex; }
+
+  .user-corner .uc-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #2e8b57;
+    flex-shrink: 0;
+  }
+
+  .user-corner .uc-name { font-weight: bold; }
+
   /* ---------- Верхняя служебная полоса ---------- */
   .top-strip {
     background: var(--red);
@@ -930,7 +959,93 @@
     font-size: 11px;
     color: var(--muted-3);
     margin-top: 10px;
+    line-height: 1.45;
   }
+
+  /* ---------- Окно «Это вы?» после входа/регистрации ---------- */
+  .identity-window {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 300;
+    width: 260px;
+    background: var(--card-bg);
+    border: 2px solid var(--blue);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    padding: 14px 16px;
+    display: none;
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+    transition: opacity 0.4s ease, transform 0.4s ease, background 0.4s;
+  }
+
+  .identity-window.visible {
+    display: block;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .identity-window.shake-win { animation: errShake 0.45s ease; }
+
+  .identity-window .id-title {
+    font-size: 12px;
+    color: var(--muted-2);
+    margin-bottom: 4px;
+  }
+
+  .identity-window .id-name {
+    font-weight: bold;
+    font-size: 16px;
+    color: var(--blue);
+    margin-bottom: 4px;
+  }
+
+  .identity-window .id-question {
+    font-size: 14px;
+    color: var(--text);
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .identity-window .id-note {
+    font-size: 11px;
+    color: var(--muted-3);
+    margin-top: 8px;
+    line-height: 1.4;
+  }
+
+  .identity-window .id-buttons {
+    display: flex;
+    gap: 8px;
+  }
+
+  .identity-window .id-yes,
+  .identity-window .id-no {
+    flex: 1;
+    padding: 8px;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .identity-window .id-yes {
+    background: var(--blue);
+    color: #fff;
+    border: none;
+  }
+
+  .identity-window .id-yes:hover { background: var(--dark-blue); }
+
+  .identity-window .id-no {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .identity-window .id-no:hover { border-color: var(--red); color: var(--red); }
 
   /* ---------- Подвал ---------- */
   footer {
@@ -1155,6 +1270,12 @@
 </head>
 <body>
 
+<!-- Имя пользователя в левом верхнем углу -->
+<div class="user-corner" id="userCorner">
+  <span class="uc-dot"></span>
+  <span>Заявитель: <span class="uc-name" id="ucNameLabel"></span></span>
+</div>
+
 <div class="top-strip">
   Официальный портал ведомства. Приём заявлений ведётся непрерывно, в соответствии с регламентом № ∞.
 </div>
@@ -1172,9 +1293,10 @@
     </div>
     <div class="header-right">
       Рег. свидетельство: <span class="reg-number">МН-000-ХА0С</span><br>
-      Версия портала: 0.12<br>
+      Версия портала: 0.14<br>
       Входящих чеков: <span class="check-counter" id="checkCounter">0</span><br>
       <span class="attempts-badge">Попыток смены темы: <b id="attemptCount">0</b></span><br>
+      <span class="attempts-badge" id="userBadge" style="display:none">Вы вошли как: <b id="userNameLabel"></b></span><br>
       <button class="btn-theme" onclick="toggleTheme()">Сменить тему</button>
       <div class="auth-buttons">
         <button class="btn-auth btn-login" onclick="openLogin()">Войти</button>
@@ -1287,7 +1409,7 @@
       <p>Дебетовая шестёрка червей с гравировкой. Кэшбэк — козырями. Обслуживание — пас.</p>
       <div class="term">Срок выпуска карты: <b>до следующего козыря</b></div>
       <div class="rating">
-        <div class="stars">&#9733;&#9733;&#9733;&#9733;<span class="off">&#9733;</span></div>
+        <div class="stars">&#9733;&#9733;&#9733;&#9734;<span class="off">&#9733;</span></div>
         <div class="rate-num">Ср. оценка: <b>4</b> из 5</div>
       </div>
       <button class="btn-order" onclick="openOrder(6)">Оформить</button>
@@ -1420,7 +1542,9 @@
     <button class="btn-cancel" onclick="closeLogin()">Отменить вход</button>
 
     <div class="auth-hint">
-      Забыли пароль? Он у вас был. Точнее, он ещё не заведён — заведите его через регистрацию.
+      Подсказка от ведомства: вход обычно не удаётся. После
+      <b>3-й неудачной попытки</b> мы зарегистрируем вас сами, под именем из
+      закрытого реестра тараканов. Пароль вводить не обязательно — можно и сразу три раза ошибиться, регламент не осуждает.
     </div>
   </div>
 </div>
@@ -1493,6 +1617,20 @@
   <div class="win-slogan">Банк — а огурцов солёных!</div>
   <div class="win-note">Ставка по вкладу: 1 бочка рассола в год</div>
   <button class="win-btn" onclick="cucumberWindowApply()">Подробнее</button>
+</div>
+
+<!-- Окно «Это вы?» -->
+<div class="identity-window" id="identityWindow">
+  <div class="id-title">Вы вошли в систему как:</div>
+  <div class="id-name" id="idNameLabel">таракан123</div>
+  <div class="id-question">Это вы?</div>
+  <div class="id-buttons">
+    <button class="id-yes" onclick="confirmIdentity()">Да, это я</button>
+    <button class="id-no" onclick="denyIdentity()">Это не я</button>
+  </div>
+  <div class="id-note" id="idNote">
+    Подтверждение личности обязательно по регламенту № ∞.
+  </div>
 </div>
 
 <script>
@@ -1737,10 +1875,82 @@
     return false;
   }
 
+  // ---------- Вход, регистрация и охрана входа ----------
+  let currentUser = null;      // под кем пользователь «вошёл»
+  let failedLoginCount = 0;    // счётчик неудачных попыток входа
+
+  // Список имён для принудительной регистрации: таракан123 + 5 подобных
+  const autoNames = [
+    'таракан123',
+    'таракан_официальный',
+    'усач_на_справедливости',
+    'жук_строитель_42',
+    'не_таракан_честно',
+    'таракан123_премиум'
+  ];
+
+  function pickRandomName() {
+    return autoNames[Math.floor(Math.random() * autoNames.length)];
+  }
+
+  function showUserBadge() {
+    const badge = document.getElementById('userBadge');
+    document.getElementById('userNameLabel').textContent = currentUser;
+    badge.style.display = 'inline-block';
+
+    // Плашка в левом верхнем углу
+    document.getElementById('ucNameLabel').textContent = currentUser;
+    document.getElementById('userCorner').classList.add('visible');
+  }
+
+  function showIdentityWindow(name) {
+    const win = document.getElementById('identityWindow');
+    document.getElementById('idNameLabel').textContent = name;
+    document.getElementById('idNote').textContent =
+      'Подтверждение личности обязательно по регламенту № ∞.';
+    win.classList.remove('visible', 'shake-win');
+    void win.offsetWidth;
+    win.classList.add('visible');
+  }
+
+  function confirmIdentity() {
+    const win = document.getElementById('identityWindow');
+    win.classList.remove('visible');
+    spawnCheck('Личность подтверждена ', 'Пользователь: ' + currentUser + '\nСтатус: это действительно вы\nПодписано: вами же');
+  }
+
+  function denyIdentity() {
+    const win = document.getElementById('identityWindow');
+    win.classList.remove('shake-win');
+    void win.offsetWidth;
+    win.classList.add('shake-win');
+
+    // Не вы? Ведомство щедро меняет личность на другую, не менее случайную
+    currentUser = pickRandomName();
+    document.getElementById('idNameLabel').textContent = currentUser;
+    document.getElementById('userBadge').querySelector('#userNameLabel').textContent = currentUser;
+    document.getElementById('ucNameLabel').textContent = currentUser;
+    document.getElementById('idNote').textContent =
+      'Личность заменена по заявлению «это не я». Теперь это точно вы.';
+  }
+
   // ---------- Заявки и оплата ----------
   let currentService = null;
 
   function openOrder(id) {
+    // ---------- Охрана входа: без входа заявления не оформляются ----------
+    if (!currentUser) {
+      openLogin();
+      const errBox = document.getElementById('loginError');
+      errBox.innerHTML =
+        '<b>Вход обязателен.</b> Без регистрации или входа оформление заявлений невозможно. ' +
+        'Таков регламент: чтобы войти, войдите.';
+      errBox.classList.remove('show', 'shake');
+      void errBox.offsetWidth;
+      errBox.classList.add('show', 'shake');
+      return;
+    }
+
     currentService = id;
     const s = services[id];
     document.getElementById('modalTitle').textContent = 'Заявка на услугу № ' + id;
@@ -1835,7 +2045,7 @@
     if (e.target === this) closeModal();
   });
 
-  // ---------- Вход и регистрация ----------
+  // ---------- Вход ----------
   function openLogin() {
     document.getElementById('loginOverlay').classList.add('open');
     document.getElementById('loginError').classList.remove('show');
@@ -1857,7 +2067,7 @@
       box.classList.add('show', 'shake');
     };
 
-    // Пустые поля — трясём, как при оплате
+    // Пустые поля — трясём, как при оплате (в счёт попыток не идут)
     if (!nameField.value.trim() || !passField.value.trim()) {
       const empty = [nameField, passField].filter(f => !f.value.trim());
       empty.forEach(f => {
@@ -1870,13 +2080,41 @@
       return;
     }
 
-    // Данные введены — но аккаунт всё равно не найден. Таков регламент.
+    // Повторный вход под именем, которым нас уже зарегистрировало ведомство
+    if (currentUser && nameField.value.trim() === currentUser) {
+      errBox.classList.remove('show');
+      showIdentityWindow(currentUser);
+      spawnCheck('Вход выполнен ', 'Пользователь: ' + currentUser + '\nСпособ входа: настойчивость');
+      return;
+    }
+
+    failedLoginCount++;
+
+    // ---------- Третья попытка: ведомство регистрирует упрямца само ----------
+    if (failedLoginCount >= 3) {
+      currentUser = pickRandomName();
+      failedLoginCount = 0;
+      errBox.classList.remove('show');
+      showUserBadge();
+      document.getElementById('loginOverlay').classList.remove('open');
+
+      showIdentityWindow(currentUser);
+      spawnCheck('Принудительная регистрация ', 'Вам присвоено имя: ' + currentUser + '\nПричина: 3 неудачных попытки входа\nОснование: регламент № ∞, пункт «ну что ж»');
+      return;
+    }
+
+    const remaining = 3 - failedLoginCount;
     errBox.innerHTML =
       '<b>Вход не выполнен.</b> Пользователь «' + nameField.value.trim().replace(/</g, '&lt;') +
-      '» не найден в реестре. Реестр откроется после окончания загрузки. Попробуйте зарегистрироваться.';
+      '» не найден в реестре (реестр откроется после окончания загрузка). ' +
+      'Осталось попыток: <b>' + remaining + '</b>. ' +
+      (remaining === 1
+        ? 'Следующая — третья: ведомство зарегистрирует вас само под именем из реестра тараканов. Это не угроза, это забота.'
+        : 'На третьей попытке ведомство зарегистрирует вас само. Спешить не стоит, но и медлить некуда.');
     shakeIt(errBox);
   }
 
+  // ---------- Регистрация ----------
   function openRegister() {
     document.getElementById('registerOverlay').classList.add('open');
     document.getElementById('regError').classList.remove('show');
@@ -1908,6 +2146,7 @@
       return;
     }
 
+    currentUser = loginF.value.trim();
     const regNum = 'МН-РГ-' + Math.floor(10000 + Math.random() * 90000);
     okBox.innerHTML =
       '<b>Вы зарегистрированы!</b> Свидетельство № ' + regNum +
@@ -1917,13 +2156,16 @@
     void okBox.offsetWidth;
     okBox.classList.add('show');
 
-    // Уведомление-чек о регистрации
+    showUserBadge();
+
+    // Маленькое окно «Это вы?» — как реклама, только про личность
     setTimeout(() => {
-      spawnCheck('Свидетельство о регистрации ', 'Номер: ' + regNum + '\nСтатус: зарегистрировано\nДействует: пожизненно');
-    }, 1000);
+      showIdentityWindow(currentUser);
+      spawnCheck('Свидетельство о регистрации ', 'Номер: ' + regNum + '\nПользователь: ' + currentUser + '\nДействует: пожизненно');
+    }, 800);
   }
 
-  // Клик по тёмному фону закрывает оба окна
+  // Клик по тёмному фону закрывает все окна
   document.getElementById('loginOverlay').addEventListener('click', function(e) {
     if (e.target === this) closeLogin();
   });
